@@ -8,7 +8,7 @@ export const FOCUS_RADIUS = 30;
 
 // Uniform on-screen radius (px) each portrait eases to as you zoom in (48px
 // diameter). Shared with the zoom logic (which runs the live ball layout).
-export const UNIFORM_R = 24;
+export const UNIFORM_R = 26;
 
 // Place portrait clusters — initials in gold circles — at each country's
 // coordinate, with same-country people clustered tightly. Returns the d3
@@ -20,7 +20,8 @@ export function placePortraits(people, { zoomLayer, projection }) {
     m[p.country] = (m[p.country] || 0) + 1;
     return m;
   }, {});
-  const radiusFor = (count) => Math.max(11, 22 / Math.sqrt(count));
+  // +2px across the board (crowded or solo) relative to each bubble's base size.
+  const radiusFor = (count) => Math.max(11, 22 / Math.sqrt(count)) + 2;
 
   // Turn each person into a simulation node anchored at its country's
   // projected pixel coordinate (cx, cy). Start x/y at that anchor.

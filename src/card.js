@@ -41,7 +41,7 @@ function cardPaintingField(d) {
     ? `<span class="card-subvalue">${escapeHtml(details)}</span>`
     : "";
   return `<div class="card-field">
-      <span class="card-label">Favourite painting</span>
+      <span class="card-label">Notable Work</span>
       <span class="card-value">${value}</span>
       ${detailLine}
       ${img}

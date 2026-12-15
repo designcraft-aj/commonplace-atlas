@@ -381,5 +381,31 @@
     "favourite_painting": "Vanitas—Still Life with Bouquet and Skull",
     "painting_image": "https://commons.wikimedia.org/wiki/Special:FilePath/Adriaen_van_Utrecht-_Vanitas_-_Still_Life_with_Bouquet_and_Skull.JPG?width=640",
     "painting_year": "1642"
+  },
+  {
+    "id": "frits-thaulow",
+    "name": "Frits Thaulow",
+    "type": "artist",
+    "born": 1847,
+    "died": 1906,
+    "country": "Norway",
+    "wikipedia": "Frits_Thaulow",
+    "movement": "Impressionism",
+    "favourite_painting": "Freezing River",
+    "painting_image": "https://commons.wikimedia.org/wiki/Special:FilePath/Frits_Thaulow_-_Freezing_river_(c._1892).jpg?width=640",
+    "painting_year": "1892"
+  },
+  {
+    "id": "rene-magritte",
+    "name": "René Magritte",
+    "type": "artist",
+    "born": 1898,
+    "died": 1967,
+    "country": "Belgium",
+    "wikipedia": "René_Magritte",
+    "movement": "Surrealism",
+    "favourite_painting": "The Son of Man",
+    "painting_image": "https://upload.wikimedia.org/wikipedia/en/e/e5/Magritte_TheSonOfMan.jpg",
+    "painting_year": "1964"
   }
 ]

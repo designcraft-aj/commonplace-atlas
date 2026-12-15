@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Knowledge Atlas</title>
+    <title>Commonplace Atlas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,14 +13,13 @@
   </head>
   <body>
     <header id="topbar">
-      <h1 id="site-title">Knowledge Atlas</h1>
+      <h1 id="site-title">Commonplace Atlas</h1>
       <div id="filters">
         <button class="filter-btn is-active" data-mode="people">Artist</button>
         <button class="filter-btn" data-mode="artworks">Artwork</button>
       </div>
     </header>
     <button id="info-btn" aria-label="About this project">i</button>
-    <button id="theme-toggle" aria-label="Toggle light/dark theme">☀</button>
     <div id="app"></div>
     <div id="controls">
       <div id="era-label"></div>
@@ -41,10 +40,10 @@
     <div id="about-backdrop" class="is-hidden"></div>
     <aside id="about-panel" class="is-hidden">
       <button class="about-close" aria-label="Close">×</button>
-      <h2>About Knowledge Atlas</h2>
+      <h2>About Commonplace Atlas</h2>
       <h3><em>by Anushree Joshi</em></h3>
       <p>
-        Knowledge Atlas is a living, curated map of the artists, authors, and
+        Commonplace Atlas is a living, curated map of the artists, authors, and
         philosophers. This artifact is an attempt to teach myself art history
         places where they lived, and shown across the span of when they were alive, 
         the movements they were a part of.
@@ -54,18 +53,74 @@
         with me. Drag the timeline to move through history, or switch to
         “All eras” to see everyone at once.
       </p>
-    
+      <footer id="credits">
+        Portraits &amp; paintings via
+        <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>
+        and
+        <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>
+        (CC BY-SA). Base map: Natural Earth via world-atlas. Built with
+        <a href="https://d3js.org" target="_blank" rel="noopener">D3.js</a> and
+        <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>.
+      </footer>
     </aside>
-    <footer id="credits">
-      Portraits &amp; paintings via
-      <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a>,
-      <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>
-      (CC BY-SA), and the
-      <a href="https://www.artic.edu" target="_blank" rel="noopener">Art Institute of Chicago</a>.
-      Base map: Natural Earth via world-atlas. Built with
-      <a href="https://d3js.org" target="_blank" rel="noopener">D3.js</a> and
-      <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>.
-    </footer>
+    <!-- "Add new resource": dev-only button + slide-in sidebar. These stay
+         hidden (the `hidden` attribute) until main.js calls setupAddPanel()
+         under import.meta.env.DEV, so they never appear on the published site. -->
+    <button id="add-btn" hidden>＋ Add new resource</button>
+    <div id="add-backdrop" hidden></div>
+    <aside id="add-panel" aria-label="Add new resource" hidden>
+      <button class="add-close" aria-label="Close">×</button>
+      <h2>Add new resource</h2>
+      <form id="entry-form" autocomplete="off">
+        <div id="resource-toggle">
+          <button type="button" class="seg-btn is-active" data-resource="artist">Artist</button>
+          <button type="button" class="seg-btn" data-resource="artwork">Artwork</button>
+        </div>
+
+        <fieldset class="artwork-fields" hidden>
+          <legend>Artwork</legend>
+          <label>Notable work <input id="f-painting" /></label>
+          <label>Image URL (optional) <input id="f-painting-image" placeholder="blank = auto-resolve" /></label>
+          <div class="row">
+            <label>Year made <input id="f-painting-year" placeholder="e.g. 1888" /></label>
+            <label>Location <select id="f-location"></select></label>
+          </div>
+          <div class="newplace" id="new-museum" hidden>
+            <label>New museum name <input id="f-museum-new" /></label>
+            <div class="row">
+              <label>Longitude <input id="f-museum-lon" type="number" step="any" /></label>
+              <label>Latitude <input id="f-museum-lat" type="number" step="any" /></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="artist-fields">
+          <legend>Artist</legend>
+          <label>Name <input id="f-name" required /></label>
+          <div class="row">
+            <label>Born <input id="f-born" type="number" placeholder="1853 (− = BC)" required /></label>
+            <label>Died <input id="f-died" type="number" placeholder="1890" required /></label>
+          </div>
+          <label>Country <select id="f-country"></select></label>
+          <div class="newplace" id="new-country" hidden>
+            <label>New country name <input id="f-country-new" /></label>
+            <div class="row">
+              <label>Longitude <input id="f-country-lon" type="number" step="any" /></label>
+              <label>Latitude <input id="f-country-lat" type="number" step="any" /></label>
+            </div>
+          </div>
+          <div class="row">
+            <label>Wikipedia <input id="f-wikipedia" placeholder="Vincent van Gogh" /></label>
+            <label>Movement <input id="f-movement" /></label>
+          </div>
+        </fieldset>
+
+        <label>My notes (optional) <textarea id="f-notes"></textarea></label>
+
+        <button type="submit">Add resource</button>
+        <p id="status" class="status" role="status"></p>
+      </form>
+    </aside>
     <div id="zoom-controls">
       <button id="zoom-in" aria-label="Zoom in">+</button>
       <button id="zoom-out" aria-label="Zoom out">−</button>

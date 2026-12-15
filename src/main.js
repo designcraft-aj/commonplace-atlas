@@ -29,6 +29,13 @@ async function init() {
     setupLoupe(map.svg);
     setupViews(portraits, map.projection, controls, zoom, card);
   }
+
+  // Dev-only: the "Add new resource" sidebar writes JSON via the Vite dev API.
+  // The dynamic import keeps it (and add-panel.css) out of the production build.
+  if (import.meta.env.DEV) {
+    const { setupAddPanel } = await import("./add-panel.js");
+    setupAddPanel();
+  }
 }
 
 init();
