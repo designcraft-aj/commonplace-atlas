@@ -2,25 +2,32 @@
 // Fetches each source in parallel, verifies the responses, parses them as
 // JSON, and returns a single people array plus the movements list.
 export async function loadData() {
-  // One file per category, merged into a single people array so the map still
-  // shows everyone together. Order here defines the merge order below.
-  // NOTE: authors and philosophers are disabled for now (the app is focused on
-  // artists/artworks); their files stay in /data and can be re-added here.
-  const sources = {
+  // One file per category, merged into a single people array so the map shows
+  // everyone together. Order here defines the merge order below. Movements are
+  // loaded alongside but kept separate from the people array.
+  const peopleSources = {
     artists: "/data/artists.json",
-    movements: "/data/movements.json",
+    authors: "/data/authors.json",
+    philosophers: "/data/philosophers.json",
   };
   try {
-    const entries = Object.entries(sources);
-    const responses = await Promise.all(entries.map(([, url]) => fetch(url)));
-    responses.forEach((res, i) => {
+    const entries = Object.entries(peopleSources);
+    const [peopleResponses, movementsRes] = await Promise.all([
+      Promise.all(entries.map(([, url]) => fetch(url))),
+      fetch("/data/movements.json"),
+    ]);
+    peopleResponses.forEach((res, i) => {
       if (!res.ok) throw new Error(`${entries[i][0]}.json: HTTP ${res.status}`);
     });
+    if (!movementsRes.ok) {
+      throw new Error(`movements.json: HTTP ${movementsRes.status}`);
+    }
 
-    const [artists, movements] = await Promise.all(
-      responses.map((res) => res.json())
+    const peopleArrays = await Promise.all(
+      peopleResponses.map((res) => res.json())
     );
-    const people = [...artists];
+    const movements = await movementsRes.json();
+    const people = peopleArrays.flat();
 
     console.log("✅ Data loaded");
     console.log(`people (${people.length}):`, people);

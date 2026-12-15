@@ -40,15 +40,16 @@ export function setupViews(portraits, projection, controls, zoom, card) {
     });
   }
 
-  const modeButtons = document.querySelectorAll("#filters .filter-btn[data-mode]");
+  // A single toggle: off = people view, on (is-active) = artworks view.
+  const artworkBtn = document.querySelector(
+    '#filters .filter-btn[data-mode="artworks"]'
+  );
 
   function setMode(mode) {
     view.mode = mode;
     const art = mode === "artworks";
     document.body.classList.toggle("artworks-view", art);
-    modeButtons.forEach((b) =>
-      b.classList.toggle("is-active", b.dataset.mode === mode)
-    );
+    if (artworkBtn) artworkBtn.classList.toggle("is-active", art);
 
     // Re-target the sim: pick the mode's center, mark which nodes participate in
     // collision, and snap each portrait near its new center so it settles in
@@ -69,9 +70,9 @@ export function setupViews(portraits, projection, controls, zoom, card) {
     zoom.reheat(); // animate into the new packing
   }
 
-  modeButtons.forEach((b) =>
-    b.addEventListener("click", () => {
-      if (view.mode !== b.dataset.mode) setMode(b.dataset.mode);
-    })
-  );
+  if (artworkBtn) {
+    artworkBtn.addEventListener("click", () =>
+      setMode(view.mode === "artworks" ? "people" : "artworks")
+    );
+  }
 }

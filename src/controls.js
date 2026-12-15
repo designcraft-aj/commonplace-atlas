@@ -73,7 +73,7 @@ export function setupControls(people, portraits, movements) {
   }
 
   // Which person types are currently shown. Buttons start active in the HTML.
-  const activeTypes = new Set(["artist"]);
+  const activeTypes = new Set(["artist", "author", "philosopher"]);
   const filterButtons = document.querySelectorAll("#filters .filter-btn[data-type]");
 
   // A portrait is visible when its type is enabled and the person was alive

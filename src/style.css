@@ -316,6 +316,20 @@ body.artworks-view #controls {
   color: #6f9fd8;
 }
 
+/* Thin divider between the type toggles and the Artwork view switch */
+.filter-sep {
+  align-self: stretch;
+  width: 1px;
+  margin: 7px 4px;
+  background: var(--border);
+}
+
+/* Artwork view maps only artists, so the type toggles don't apply there */
+body.artworks-view .filter-btn[data-type] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
 /* Detail card (Stage 3) — hover / pin panel */
 #detail-card {
   position: fixed;
