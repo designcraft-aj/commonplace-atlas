@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -33,7 +33,11 @@
         <div id="year-marks"></div>
       </div>
       <div id="year-label"></div>
-      <button id="timeline-toggle" class="filter-btn">View timeline</button>
+      <div id="era-toggle">
+        <button class="filter-btn is-active" data-eras="all">All eras</button>
+        <span class="era-sep" aria-hidden="true"></span>
+        <button class="filter-btn" data-eras="timeline">View timeline</button>
+      </div>
     </div>
     <div id="detail-card" class="is-hidden">
       <button class="card-close" aria-label="Close">×</button>

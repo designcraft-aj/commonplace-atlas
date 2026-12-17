@@ -2,9 +2,10 @@ import * as d3 from "d3";
 import { escapeHtml, lifespan } from "./util.js";
 import { view } from "./state.js";
 
-// The dim meta line under the name: movement · country · lifespan.
+// The dim meta line under the name: country · movement (lifespan now sits up
+// beside the name).
 function metaLine(d) {
-  return [d.movement, d.country, lifespan(d)].filter(Boolean).join("  ·  ");
+  return [d.country, d.movement].filter(Boolean).join("  ·  ");
 }
 
 // One labelled field. Shows a faint placeholder when you haven't filled it in.
@@ -28,36 +29,91 @@ function paintingImg(d) {
     : "";
 }
 
-// The favourite-painting field, with the fetched artwork image when available.
-function cardPaintingField(d) {
-  const value =
-    d.favourite_painting && d.favourite_painting.trim()
-      ? escapeHtml(d.favourite_painting)
-      : `<span class="card-empty">— add later —</span>`;
-  const img = paintingImg(d);
-  // Year made · where the work currently lives (either shown when known).
-  const details = [d.painting_year, d.location].filter(Boolean).join("  ·  ");
-  const detailLine = details
-    ? `<span class="card-subvalue">${escapeHtml(details)}</span>`
-    : "";
-  return `<div class="card-field">
-      <span class="card-label">Notable Work</span>
-      <span class="card-value">${value}</span>
-      ${detailLine}
+// One artwork section: title, "year · location" sub-line, and the image.
+// `showEmpty` renders a placeholder when there's no title (used for the primary
+// "Notable work"); the optional extra works simply render nothing when absent.
+function artworkField(label, title, year, location, image, showEmpty = false) {
+  const has = title && String(title).trim();
+  if (!has && !showEmpty) return "";
+  const titleHtml = has
+    ? `<span class="card-worktitle">${escapeHtml(title)}</span>`
+    : `<span class="card-empty">— add later —</span>`;
+  // Year sits inline after the title; the location drops to the next line.
+  const yearHtml =
+    has && year ? ` <span class="card-workmeta">· ${escapeHtml(year)}</span>` : "";
+  const locationHtml =
+    has && location ? `<span class="card-subvalue">${escapeHtml(location)}</span>` : "";
+  const img =
+    has && image
+      ? `<img class="card-painting" src="${escapeHtml(image)}" alt="${escapeHtml(
+          title
+        )}" referrerpolicy="no-referrer" onerror="this.remove()">`
+      : "";
+  return `<div class="card-field card-artwork">
+      <span class="card-label">${label}</span>
+      <span class="card-value card-workline">${titleHtml}${yearHtml}</span>
+      ${locationHtml}
       ${img}
     </div>`;
 }
 
-// Type-specific body: painting for artists, books + quote for authors,
+// A book title (as a work title), with its Essay/Novel tag when the entry is
+// {title, type}.
+function formatBook(b) {
+  const title = b && typeof b === "object" ? b.title : b;
+  const type = b && typeof b === "object" ? b.type : "";
+  const titleHtml = `<span class="card-worktitle">${escapeHtml(title)}</span>`;
+  return type
+    ? `${titleHtml} <span class="book-tag">(${escapeHtml(type)})</span>`
+    : titleHtml;
+}
+
+// A labelled field whose value is already HTML (not escaped here).
+function cardFieldHtml(label, html, placeholder = "— add later —") {
+  const body = html || `<span class="card-empty">${escapeHtml(placeholder)}</span>`;
+  return `<div class="card-field">
+      <span class="card-label">${label}</span>
+      <span class="card-value">${body}</span>
+    </div>`;
+}
+
+// Type-specific body: artworks for artists, books + quote for authors,
 // quote + school of thought for philosophers.
 function cardBody(d) {
   let body = "";
   if (d.type === "artist") {
-    body = cardPaintingField(d);
-  } else if (d.type === "author") {
-    const books = Array.isArray(d.books_read) ? d.books_read.join(", ") : d.books_read;
     body =
-      cardField("Books I've read", books, false, "to be read") +
+      artworkField(
+        "Notable work",
+        d.favourite_painting,
+        d.painting_year,
+        d.location,
+        d.paintingImage,
+        true
+      ) +
+      artworkField(
+        "Work I've seen",
+        d.work_seen,
+        d.work_seen_year,
+        d.work_seen_location,
+        d.workSeenImage
+      ) +
+      artworkField(
+        "Favourite work",
+        d.favourite_work,
+        d.favourite_work_year,
+        d.favourite_work_location,
+        d.favouriteWorkImage
+      );
+  } else if (d.type === "author") {
+    const list = Array.isArray(d.books_read)
+      ? d.books_read
+      : d.books_read
+      ? [d.books_read]
+      : [];
+    const booksHtml = list.filter(Boolean).map(formatBook).join("<br>");
+    body =
+      cardFieldHtml("Books I've read", booksHtml, "to be read") +
       cardField("A quote that stayed with me", d.quote, true);
   } else if (d.type === "philosopher") {
     body =
@@ -153,7 +209,23 @@ export function setupDetailCard(portraits) {
   function show(d) {
     current = d;
     const art = isArtCard(d);
-    card.querySelector(".card-name").textContent = art ? d.favourite_painting : d.name;
+    // Tag the card with its type so names colour/size per type in CSS.
+    card.classList.remove(
+      "card-type-artist",
+      "card-type-author",
+      "card-type-philosopher"
+    );
+    card.classList.add(`card-type-${d.type}`);
+    const nameEl = card.querySelector(".card-name");
+    if (art) {
+      nameEl.textContent = d.favourite_painting;
+    } else {
+      // Name with the lifespan beside it (smaller/dim via .card-dates).
+      const dates = lifespan(d);
+      nameEl.innerHTML =
+        escapeHtml(d.name) +
+        (dates ? ` <span class="card-dates">${escapeHtml(dates)}</span>` : "");
+    }
     card.querySelector(".card-meta").textContent = art ? artMeta(d) : metaLine(d);
     card.querySelector(".card-body").innerHTML = art ? artBody(d) : cardBody(d);
     card.classList.toggle("is-pinned", pinned);
@@ -161,16 +233,18 @@ export function setupDetailCard(portraits) {
     raisePortrait(d); // lift it above the dim veil
     overlay.classList.remove("is-hidden");
     // A painting image loads without known dimensions — re-place once it's in.
-    const img = card.querySelector(".card-painting");
-    if (img && !img.complete) {
-      img.addEventListener(
-        "load",
-        () => {
-          if (current === d) positionCard(d);
-        },
-        { once: true }
-      );
-    }
+    // Wrap each work title to the width of its artwork image once it loads.
+    card.querySelectorAll(".card-artwork").forEach((field) => {
+      const pic = field.querySelector(".card-painting");
+      const line = field.querySelector(".card-workline");
+      if (!pic || !line) return;
+      const sync = () => {
+        line.style.maxWidth = `${pic.offsetWidth}px`;
+        if (current === d) positionCard(d);
+      };
+      if (pic.complete && pic.naturalWidth) sync();
+      else pic.addEventListener("load", sync, { once: true });
+    });
     positionCard(d);
     card.classList.remove("is-hidden");
   }

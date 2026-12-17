@@ -44,7 +44,7 @@ body {
 body {
   background: var(--bg); /* atlas background */
   color: var(--text); /* warm off-white */
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "IM Fell English", Georgia, serif;
   overflow: hidden;
 }
 
@@ -57,15 +57,29 @@ body {
 
 /* Era ghost label — small serif caption sitting above the timeline */
 #era-label {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 48px;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 30px;
   line-height: 1;
-  min-height: 48px; /* reserve space so layout doesn't jump in year gaps */
+  min-height: 30px; /* reserve space so layout doesn't jump in year gaps */
   white-space: nowrap;
   color: var(--text);
   opacity: 0.5; /* soft, ghostly, but legible at this size */
   pointer-events: none;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
+}
+
+/* Current year stacked smaller/lighter above the movement name */
+.era-year {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.6em;
+  opacity: 0.7;
+  letter-spacing: 1px;
+}
+
+.era-name {
+  display: block;
+  min-height: 1em; /* reserve the line in year gaps so the year stays put */
 }
 
 /* World map */
@@ -129,7 +143,7 @@ body {
 
 .portrait-initials {
   fill: var(--text); /* warm off-white */
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "IM Fell English", Georgia, serif;
   /* font-size is set per-node in main.js, scaled to each circle's radius */
   letter-spacing: 0.5px;
 }
@@ -151,17 +165,20 @@ body {
 /* Title + filters, stacked and centered at the top */
 #topbar {
   position: fixed;
-  top: 22px;
+  top: 14px;
   left: 28px;
   z-index: 2;
+  height: 40px;
+  display: flex;
+  align-items: flex-end; /* bottom-align the title with the top-bar buttons */
 }
 
 #site-title {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 32px;
   font-weight: normal;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 1px;
   color: var(--text);
   opacity: 0.85;
 }
@@ -181,7 +198,7 @@ body {
   border: 1px solid var(--btn-border);
   background: var(--btn-bg);
   color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-style: italic;
   font-size: 22px;
   line-height: 1;
@@ -231,8 +248,10 @@ body {
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
+  height: 40px;
   display: flex;
-  gap: 10px;
+  align-items: flex-end; /* bottom-align button text with the title */
+  gap: 18px;
 }
 
 /* Artworks view: the year timeline doesn't apply (mode toggle row stays) */
@@ -261,7 +280,7 @@ body.artworks-view #controls {
   border: 1px solid var(--btn-border);
   background: var(--btn-bg);
   color: var(--text);
-  font-family: "Cantarell", sans-serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-size: 24px;
   line-height: 1;
   cursor: pointer;
@@ -285,42 +304,39 @@ body.artworks-view #controls {
 }
 
 .filter-btn {
-  height: 44px;
-  padding: 0 18px;
-  font-family: "Cantarell", sans-serif;
-  font-size: 13px;
+  padding: 0;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 24px;
+  line-height: 1;
   letter-spacing: 0.5px;
   color: var(--text);
-  background: var(--btn-bg);
-  border: 1px solid var(--btn-border);
-  border-radius: 999px;
+  background: none;
+  border: none;
   cursor: pointer;
-  opacity: 0.9;
-  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
 .filter-btn.is-active {
   opacity: 1;
-  border-color: var(--accent); /* default: artists — aged gold */
-  color: var(--accent);
+  color: var(--accent); /* default: artists — aged gold */
 }
 
 /* Active button colour by type */
 .filter-btn[data-type="author"].is-active {
-  border-color: #c7ccd1; /* silver */
-  color: #c7ccd1;
+  color: #c7ccd1; /* silver */
 }
 
 .filter-btn[data-type="philosopher"].is-active {
-  border-color: #6f9fd8; /* blue */
-  color: #6f9fd8;
+  color: #6f9fd8; /* blue */
 }
 
 /* Thin divider between the type toggles and the Artwork view switch */
 .filter-sep {
-  align-self: stretch;
+  align-self: flex-end;
   width: 1px;
-  margin: 7px 4px;
+  height: 22px;
+  margin: 0 4px 3px;
   background: var(--border);
 }
 
@@ -337,23 +353,19 @@ body.artworks-view .filter-btn[data-type] {
   width: max-content; /* elongate to fit the widest line (the quote) */
   min-width: 240px;
   max-width: min(92vw, 680px);
-  background: var(--surface);
+  background: #221810; /* fixed card background */
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 18px 20px 20px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-  color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
+  color: #e6ddd0; /* fixed card content colour */
+  font-family: "IM Fell English", Georgia, serif;
   transition: opacity 0.18s ease;
 }
 
 #detail-card.is-hidden {
   opacity: 0;
   pointer-events: none;
-}
-
-#detail-card.is-pinned {
-  border-color: var(--accent); /* gold edge when pinned open */
 }
 
 .card-close {
@@ -383,19 +395,33 @@ body.artworks-view .filter-btn[data-type] {
   font-size: 20px;
   letter-spacing: 0.5px;
   padding-right: 16px;
+  color: #e6ddd0;
+}
+
+/* Artist (and artwork) names in gold; authors/philosophers in content colour */
+#detail-card.card-type-artist .card-name {
+  color: #ffcc82;
+}
+
+#detail-card.card-type-philosopher .card-name {
+  color: #7cbdee;
+}
+
+/* Lifespan sitting beside the name */
+.card-dates {
+  font-size: 12px;
+  color: #e6ddd0;
+  margin-left: 6px;
 }
 
 .card-meta {
   font-size: 12px;
-  opacity: 0.5;
   margin-top: 4px;
   letter-spacing: 0.5px;
 }
 
 .card-body {
   margin-top: 14px;
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
 }
 
 /* Artwork card leads with the painting image, so the header separator line is
@@ -416,34 +442,53 @@ body.artworks-view .card-body {
 
 .card-label {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--accent); /* aged gold */
-  opacity: 0.8;
+  letter-spacing: 0; /* small caps, no gap between letters */
+  color: #ffcc82;
   margin-bottom: 3px;
+}
+
+/* Essay/Novel tag after a book title */
+.book-tag {
+  font-size: 0.85em;
 }
 
 .card-value {
   display: block;
-  font-size: 15px;
+  font-size: 12px;
   line-height: 1.4;
+}
+
+/* Work titles (artworks + books) with the year inline beside them. The line is
+   capped to the artwork's max width so long titles wrap (card.js tightens it to
+   each image's actual width once loaded). */
+.card-worktitle {
+  font-size: 20px;
+}
+
+.card-workmeta {
+  font-size: 12px;
+}
+
+.card-workline {
+  max-width: 320px;
 }
 
 /* Secondary line under a card value (e.g. a painting's year · location) */
 .card-subvalue {
   display: block;
   font-size: 12px;
-  opacity: 0.55;
   margin-top: 3px;
   letter-spacing: 0.3px;
 }
 
 .card-quote .card-value {
+  font-size: 16px;
   font-style: italic;
   /* narrow reading measure so long quotes wrap to ~3–4 lines instead of one
      very wide line; short quotes stay well within it */
-  max-width: 280px;
+  max-width: 320px;
 }
 
 /* Wrap the quote in curly quotation marks — but not the empty placeholder */
@@ -478,7 +523,7 @@ body.artworks-view .card-body {
 #controls {
   position: fixed;
   left: 50%;
-  bottom: 44px;
+  bottom: 80px;
   transform: translateX(-50%);
   width: min(900px, 92vw);
   text-align: center;
@@ -487,21 +532,26 @@ body.artworks-view .card-body {
 
 #year-label {
   margin-top: 16px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-size: 20px;
   letter-spacing: 3px;
   color: var(--text);
 }
 
-/* Timeline on/off toggle, under the year label — always prominent (the label
-   conveys the mode, so it shouldn't dim like the filter buttons) */
-#timeline-toggle {
-  margin-top: 16px;
-  font-size: 12px;
-  padding: 6px 16px;
-  opacity: 1;
-  border-color: var(--accent);
-  color: var(--accent);
+/* Era toggle under the year label: an "All Eras | View Timeline" text switch.
+   The two options reuse .filter-btn (24px text), active one in accent gold. */
+#era-toggle {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.era-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
 }
 
 /* When timeline is off, the slider is inactive — dim it right down */
@@ -676,7 +726,7 @@ body.artworks-view .card-body {
   margin-top: 22px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
-  font-family: "Cantarell", sans-serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-size: 12px;
   line-height: 1.6;
   letter-spacing: 0.3px;

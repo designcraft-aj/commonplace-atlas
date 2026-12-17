@@ -138,47 +138,61 @@ async function wikipediaLeadThumb(title) {
 // URL on the node (d.paintingImage) for the detail card. Order: manual
 // override → Commons (artist-disambiguated) → Wikipedia article. Results are
 // cached per id|title so changing a favourite triggers a fresh lookup.
+// The artworks an artist entry can carry: the primary favourite_painting plus
+// optional "work I've seen" and "favourite work". Each maps a title field → an
+// explicit override field → the resolved-URL field read by the card.
+const WORK_FIELDS = [
+  { title: "favourite_painting", override: "painting_image", out: "paintingImage" },
+  { title: "work_seen", override: "work_seen_image", out: "workSeenImage" },
+  { title: "favourite_work", override: "favourite_work_image", out: "favouriteWorkImage" },
+];
+
 export async function loadPaintingImages(portrait) {
-  const nodes = portrait
-    .data()
-    .filter((d) => d.type === "artist" && d.favourite_painting);
+  const nodes = portrait.data().filter((d) => d.type === "artist");
   const CACHE_KEY = "ka-painting-images-v2";
   let cache = {};
   try {
     cache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
   } catch {}
 
-  await Promise.all(
-    nodes.map(async (d) => {
-      // Manual override always wins, and isn't cached.
-      if (d.painting_image) {
-        d.paintingImage = d.painting_image;
-        preload(d.paintingImage);
-        return;
-      }
-
-      const key = `${d.id}|${d.favourite_painting}`;
-      if (key in cache) {
-        d.paintingImage = cache[key] || null;
-        preload(d.paintingImage);
-        return;
-      }
-
-      try {
-        let src = await commonsPaintingThumb(d.favourite_painting, d.name);
-        if (!src) {
-          // Fall back to the painting's own article, minus any "(qualifier)".
-          const clean = d.favourite_painting.replace(/\s*\([^)]*\)\s*$/, "").trim();
-          src = await wikipediaLeadThumb(clean);
-        }
-        cache[key] = src; // definitive result (found or genuinely not found)
-        d.paintingImage = src;
-        preload(src);
-      } catch {
-        // Transient network error — leave unresolved so it retries next load.
-      }
-    })
-  );
+  // One resolve task per (artist, work-with-a-title).
+  const tasks = [];
+  for (const d of nodes) {
+    for (const w of WORK_FIELDS) {
+      const title = d[w.title];
+      if (!title || !String(title).trim()) continue;
+      tasks.push(
+        (async () => {
+          // Manual override always wins, and isn't cached.
+          if (d[w.override]) {
+            d[w.out] = d[w.override];
+            preload(d[w.out]);
+            return;
+          }
+          const key = `${d.id}|${title}`;
+          if (key in cache) {
+            d[w.out] = cache[key] || null;
+            preload(d[w.out]);
+            return;
+          }
+          try {
+            let src = await commonsPaintingThumb(title, d.name);
+            if (!src) {
+              // Fall back to the work's own article, minus any "(qualifier)".
+              const clean = title.replace(/\s*\([^)]*\)\s*$/, "").trim();
+              src = await wikipediaLeadThumb(clean);
+            }
+            cache[key] = src; // definitive result (found or genuinely not found)
+            d[w.out] = src;
+            preload(src);
+          } catch {
+            // Transient network error — leave unresolved so it retries next load.
+          }
+        })()
+      );
+    }
+  }
+  await Promise.all(tasks);
 
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(cache));

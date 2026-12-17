@@ -51,7 +51,11 @@ A Vite + vanilla JS single-page web app (no framework). It shows:
   `--bg` #1c130c, `--land` #2f2218, `--border` #443425, `--surface` #221810
 - Portrait rings: #c4a25a (aged gold)
 - Text: #e5ddd0 (warm off-white)
-- Era label: large Georgia serif, opacity 0.035, centered ghost behind map
+- Typography: IM Fell English (Google Fonts, regular + italic) across the whole
+  UI — title, era label, cards, buttons, filters, credits, Add panel. Fallback
+  stack is `"IM Fell English", Georgia, serif`. Note: this family has no bold
+  weight (only 400 + italic), so avoid relying on font-weight for emphasis.
+- Era label: large serif, opacity 0.035, centered ghost behind map
 - Slider: 1px track, gold thumb with soft glow
 - Cursor: gold dot that grows over clickable elements (mouse only)
 - Magnifier lens + zoom buttons: gold ring/border, bottom-right controls stack

@@ -393,7 +393,11 @@
     "movement": "Impressionism",
     "favourite_painting": "Freezing River",
     "painting_image": "https://commons.wikimedia.org/wiki/Special:FilePath/Frits_Thaulow_-_Freezing_river_(c._1892).jpg?width=640",
-    "painting_year": "1892"
+    "painting_year": "1892",
+    "work_seen": "Melting Snow",
+    "work_seen_year": "1887",
+    "work_seen_location": "Art Institute of Chicago",
+    "work_seen_image": "https://www.artic.edu/iiif/2/b8f5625f-1dac-60c3-db05-450c1c89d8c2/full/843,/0/default.jpg"
   },
   {
     "id": "rene-magritte",

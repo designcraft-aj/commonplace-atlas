@@ -8,23 +8,23 @@
   top: 14px;
   right: 28px;
   z-index: 4;
-  height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  border: 1px solid var(--btn-border);
-  background: var(--btn-bg);
+  height: 40px;
+  display: flex;
+  align-items: flex-end; /* bottom-align with the title and filter buttons */
+  background: none;
+  border: none;
   color: var(--text);
-  font-family: "Cantarell", sans-serif;
-  font-size: 13px;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 24px;
+  line-height: 1;
   letter-spacing: 0.5px;
   cursor: pointer;
   opacity: 0.9;
-  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
 #add-btn:hover {
   opacity: 1;
-  border-color: var(--accent);
   color: var(--accent);
 }
 
@@ -66,7 +66,7 @@
 }
 
 #add-panel h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-weight: normal;
   font-size: 20px;
   letter-spacing: 1px;
@@ -107,7 +107,7 @@
   color: var(--text);
   border: none;
   cursor: pointer;
-  font-family: "Cantarell", sans-serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-size: 13px;
   letter-spacing: 1px;
   opacity: 0.7;
@@ -132,7 +132,7 @@
   flex-direction: column;
   gap: 4px;
   min-width: 0; /* let the field shrink inside flex rows (no overflow) */
-  font-family: "Cantarell", sans-serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-size: 12px;
   letter-spacing: 0.5px;
   color: var(--text);
@@ -144,7 +144,7 @@
 #entry-form textarea {
   width: 100%;
   min-width: 0;
-  font-family: "Cantarell", sans-serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-size: 14px;
   padding: 8px 10px;
   background: var(--surface);
@@ -187,7 +187,7 @@ fieldset.artwork-fields {
 }
 
 fieldset legend {
-  font-family: "Cantarell", sans-serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -207,7 +207,7 @@ fieldset legend {
 #entry-form button[type="submit"] {
   margin-top: 4px;
   align-self: flex-start;
-  font-family: "Cantarell", sans-serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-size: 14px;
   letter-spacing: 1px;
   padding: 11px 22px;
@@ -223,7 +223,7 @@ fieldset legend {
 }
 
 .status {
-  font-family: "Cantarell", sans-serif;
+  font-family: "IM Fell English", Georgia, serif;
   font-size: 13px;
   line-height: 1.4;
   min-height: 18px;

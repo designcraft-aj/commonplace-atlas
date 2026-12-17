@@ -80,8 +80,13 @@
     "country": "United Kingdom",
     "wikipedia": "Virginia_Woolf",
     "movement": "Modernism",
-    "books_read": ["A Room of One's Own"],
-    "quote": ""
+    "books_read": [
+      {
+        "title": "A Room of One's Own",
+        "type": "Essay"
+      }
+    ],
+    "quote": "For masterpieces are not single and solitary births; they are the outcome of many years of thinking in common, of thinking by the body of the people, so that the experience of the mass is behind the single voice."
   },
   {
     "id": "george-orwell",
@@ -92,7 +97,9 @@
     "country": "United Kingdom",
     "wikipedia": "George_Orwell",
     "movement": "Social realism",
-    "books_read": ["1984"],
+    "books_read": [
+      "1984"
+    ],
     "quote": ""
   },
   {
@@ -104,7 +111,9 @@
     "country": "United States",
     "wikipedia": "Ernest_Hemingway",
     "movement": "Modernism",
-    "books_read": ["The Old Man and the Sea"],
+    "books_read": [
+      "The Old Man and the Sea"
+    ],
     "quote": "Besides, he thought, everything kills everything else in some way. Fishing kills me exactly as it keeps me alive."
   }
 ]
